@@ -1,0 +1,6 @@
+query,status,url,size,sha256
+dr3,200,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=261.6166862+-77.8320737&-c.rs=8&-out=%2A%2A&-out.add=_r&-out.max=20,38471,7741286f376b03910b15e85dd1912832a33e3522516e65b9c00b8ce1809a377d
+dr2,200,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F345%2Fgaia2&-c=261.6166862+-77.8320737&-c.rs=8&-out=%2A%2A&-out.add=_r&-out.max=20,18482,91042bbd498eb498da860def996a38d1d4f1cd0c2c3e9b8f9442933b65a91ebc
+dr1,200,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F337%2Fgaia&-c=261.6166862+-77.8320737&-c.rs=8&-out=%2A%2A&-out.add=_r&-out.max=20,10161,43ed4e79d94b3c9b1e9aefe2ffb99b720443be397668118e0b7ab52cfa5e741c
+local_us,200,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=261.6166862+-77.8320737&-c.rd=1.0&-out=Source%2CRA_ICRS%2CDE_ICRS%2CPlx%2Ce_Plx%2CpmRA%2CpmDE%2CGmag%2CRUWE&-out.add=_r&Gmag=%3C15&-out.max=25000,308467,e5fda762c3c00cb0e274214a46afe12eefa076354f7eb344a7bafaf2c1e14330
+oirssa,200,"https://oirsa.cfa.harvard.edu/echelle/echelle_public.ssap.q/ssa/ssap.xml?REQUEST=queryData&POS=261.6166862,-77.8320737&SIZE=0.02",17767,dd4ccbb9ed3aab50d0aad300fe099822f0cf81c6ec8e6fb32c758f5cf2b89d92

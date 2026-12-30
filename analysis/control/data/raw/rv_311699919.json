@@ -1,0 +1,10 @@
+{
+  "name": "rv_311699919",
+  "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&ID=5776922950917344640&RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_STANDARD",
+  "date": "2026-12-29T21:37:02Z",
+  "status": 200,
+  "result": 0,
+  "error": "",
+  "size": 12145,
+  "sha256": "93a6756193eb9448a7d7c24218eac6a904f4b4723d5753cceae1e386ee1c1936"
+}

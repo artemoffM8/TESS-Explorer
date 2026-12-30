@@ -1,0 +1,2 @@
+_r,recno,WDS,Dis,OName,RAJ2000,DEJ2000,Epoch,Filt,Num,PA,err,Sep,e_Sep,Dmag,f_Dmag,O-CPA,O-CSep,Ref,Vorb,Simbad,expected_sep,expected_pa,diff_mas,fD_I
+0.4,1907,17264-7750,HLN 42,,261.6167,-77.8319,2021.7317,I,2,51.0,0.5,3.6798,0.5,2.9,*,,,,,Simbad,3.6733729475894745,51.029540524024405,6.427052410525658,0.06470650095392179

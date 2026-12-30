@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this release for the software and the accompanying study for its scientific results."
+type: software
+title: "TESS Explorer"
+version: "0.6.0"
+authors:
+  - family-names: "artemoffM8"
+abstract: "Offline inspection of 5649 repeated TESS signals and a reproducible test of Gaia orbital phases in 20 selected eclipsing systems, including a detailed study of TIC 311699919."
+license: MIT
+keywords:
+  - TESS
+  - Gaia DR4
+  - eclipse timing
+  - astrometry
+  - radial velocities
+  - TIC 311699919

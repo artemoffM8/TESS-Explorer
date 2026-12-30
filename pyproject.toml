@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tess-explorer"
+version = "0.6.0"
+description = "Inspect repeated TESS eclipse signals and test Gaia orbits against eclipse times."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "artemoffM8"}]
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-content.md"]
+dependencies = []
+
+[project.optional-dependencies]
+science = ["numpy", "scipy", "astropy"]
+figures = ["numpy", "matplotlib>=3.8", "reportlab>=4"]
+
+[project.scripts]
+tess-explorer = "tess_explorer.__main__:main"
+
+[tool.setuptools]
+packages = ["tess_explorer", "survey"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+tess_explorer = ["atlas.html", "data/repeats.json.gz"]
+survey = ["example/*.csv", "example/*.json"]

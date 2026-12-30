@@ -1,0 +1,37 @@
+name: Offline checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Test catalogue and CLI without scientific dependencies
+        run: python -S -m unittest discover -s tests -v
+      - name: Recompute the review list
+        run: python tools/legacy/review.py
+      - name: Install the package and reference scientific environment
+        run: python -m pip install -c requirements.txt '.[science]'
+      - name: Check packaged resources outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          tess-explorer check
+          tess-explorer atlas atlas.html
+          python -m survey --check
+      - name: Replay timing, spectral controls and observing windows
+        run: python -B reproduce.py

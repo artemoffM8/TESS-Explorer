@@ -1,0 +1,10 @@
+{
+  "name": "sb2_75048532",
+  "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&ID=5327209535377189376&RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_DOUBLE&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_STANDARD",
+  "date": "2026-12-29T21:40:10Z",
+  "status": 200,
+  "result": 0,
+  "error": "",
+  "size": 3239,
+  "sha256": "543ab3c1010adb815eb1bf7dd556f9e874916a336da0d7a3252a40cbe030734a"
+}

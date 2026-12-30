@@ -1,0 +1,7 @@
+{
+  "source_id": "5776922950918241664",
+  "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&ID=5776922950918241664&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_STANDARD",
+  "start": "2026-12-30T01:01:01Z",
+  "size": 221522,
+  "sha256": "812544fcb0902032cc4af8a0cce213ab0556c90bb944be4b65b3d50ad3720b30"
+}

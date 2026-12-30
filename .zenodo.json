@@ -1,0 +1,20 @@
+{
+  "title": "TESS Explorer — Testing Gaia orbital phases with TESS eclipse timings in 20 selected systems",
+  "version": "0.6.0",
+  "creators": [
+    {
+      "name": "artemoffM8"
+    }
+  ],
+  "description": "Reproducible software and supporting materials for a study of 20 selected eclipsing systems. Includes a 5649-target offline atlas, orbital phase controls, 779 Gaia RVS epoch spectra, TESS eclipse timings, and a detailed test of TIC 311699919. The case study compares a near-annual orbit with alternative periods and documents a timing discrepancy in three QLP products. The software is licensed under MIT. The author's original scientific text, figures, and derived tables are under CC BY 4.0. Third-party products retain their source terms. OpenAI Codex assisted in writing and testing the analysis and visualization code, running numerical comparisons on archival data, and drafting the manuscript and documentation. The repository includes input manifests, independent checks of the phase statistics and instructions for reproducing the results.",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "TESS",
+    "Gaia DR4",
+    "eclipse timing variations",
+    "radial velocities",
+    "TIC 311699919",
+    "hierarchical systems"
+  ]
+}

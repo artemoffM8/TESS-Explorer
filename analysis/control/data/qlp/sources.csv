@@ -1,0 +1,8 @@
+path,sha256,url
+raw/311699919/qlp12.fits,a07ab64f4adfa4f9ad0842bc112991657657be76c3c3d454cac7ed8ebf9f537b,https://stpubdata.s3.amazonaws.com/mast/hlsp/qlp/s0012/0000/0003/1169/9919/hlsp_qlp_tess_ffi_s0012-0000000311699919_tess_v01_llc.fits
+raw/311699919/qlp13.fits,fd1544ae82c58e3817f08eb1a1b18420ff094d4991738d0b3397cdb001757fb1,https://stpubdata.s3.amazonaws.com/mast/hlsp/qlp/s0013/0000/0003/1169/9919/hlsp_qlp_tess_ffi_s0013-0000000311699919_tess_v01_llc.fits
+raw/311699919/qlp39.fits,83dd4c2906f96f4b48591aff56a2ccf7c3ffbdec0408bcec22c49127ff17f982,https://stpubdata.s3.amazonaws.com/mast/hlsp/qlp/s0039/0000/0003/1169/9919/hlsp_qlp_tess_ffi_s0039-0000000311699919_tess_v01_llc.fits
+raw/311699919/qlp66.fits,83e13a381ca5638ba6708d75c5219066d38a1d8d288bf86fa4a7cf138c7d7a16,https://stpubdata.s3.amazonaws.com/mast/hlsp/qlp/s0066/0000/0003/1169/9919/hlsp_qlp_tess_ffi_s0066-0000000311699919_tess_v01_llc.fits
+qlp100.fits,797c1b99bd8d5b9da9fa9e184b3f20bf75f4abb82860c02909d97c82276b5f37,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AHLSP%2Fqlp%2Fs0100%2F0000%2F0003%2F1169%2F9919%2Fhlsp_qlp_tess_ffi_s0100-0000000311699919_tess_v01_llc.fits
+qlp101.fits,8fb0b1881688297cf5ca768af2eecb5a111df4f3460e9e934e82a82789e8937e,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AHLSP%2Fqlp%2Fs0101%2F0000%2F0003%2F1169%2F9919%2Fhlsp_qlp_tess_ffi_s0101-0000000311699919_tess_v01_llc.fits
+qlp102.fits,31a5104618b8aedd70c157b66154b7ba5a008df5a1f191200277f8a24f695842,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AHLSP%2Fqlp%2Fs0102%2F0000%2F0003%2F1169%2F9919%2Fhlsp_qlp_tess_ffi_s0102-0000000311699919_tess_v01_llc.fits

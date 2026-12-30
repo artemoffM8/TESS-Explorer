@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=21mm,bottom=22mm,headheight=14pt,headsep=13pt,footskip=29pt]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{151B22}
+\definecolor{navy}{HTML}{173F68}
+\definecolor{muted}{HTML}{3B4957}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ bookmarksopen=true,bookmarksnumbered=false,linktoc=all,
+ pdftitle={Testing Gaia orbital phases with TESS eclipse timings in 20 selected systems},
+ pdfsubject={Phase controls and a case study of TIC 311699919},
+ pdfauthor={artemoffM8}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}TESS Explorer}
+\fancyhead[R]{\sffamily\small\color{muted}Gaia orbits and TESS eclipse timings}
+\fancyfoot[L]{\sffamily\small\hyperlink{contents.0}{Contents}}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\heavyrulewidth}{.46pt}
+\setlength{\lightrulewidth}{.25pt}
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\newcommand{\kms}{\ensuremath{\mathrm{km\,s^{-1}}}}
+\newcommand{\Ms}{\ensuremath{\mathrm{M}_{\odot}}}
+\newcommand{\authorline}{artemoffM8}
+\newcommand{\jump}[2]{\pdfbookmark[0]{#2}{#1}\phantomsection\label{page:#1}}
+\newcommand{\entry}[3]{\noindent\hyperref[page:#1]{\makebox[\linewidth][l]{%
+\makebox[8mm][l]{\color{muted}\sffamily\small #2}{\sffamily #3}\hfill
+{\sffamily\pageref*{page:#1}}}}\par}
+\newcommand{\sect}[3]{\par\addvspace{13pt}\jump{#1}{#3}\noindent
+{\bfseries\fontsize{18.7}{22}\selectfont\raggedright #2\enspace #3\par}\nobreak\vspace{6pt}}
+\newcommand{\more}[2]{\pdfbookmark[1]{#2}{#1}\phantomsection\label{page:#1}%
+{\bfseries\fontsize{18.7}{22}\selectfont\raggedright #2\par}\nobreak\vspace{6pt}}
+\newcommand{\subt}[1]{\par\vspace{6pt}\nobreak{\sffamily\bfseries\fontsize{14.6}{16.4}\selectfont\raggedright #1\par}\nobreak}
+\newcommand{\capline}[2]{{\sffamily\fontsize{10.7}{13.5}\selectfont\color{muted}\textbf{\color{ink}#1}\enspace #2\par}}
+\newcommand{\plot}[3]{\par\vspace{4pt}\includegraphics[width=\linewidth]{figures/#1.pdf}\par\capline{Figure #2.}{#3}}
+\newcommand{\papertext}{\fontsize{11.7}{15.4}\selectfont\color{ink}}
+\DeclareMathSizes{10.6}{10.95}{8}{6}
+\DeclareMathSizes{11}{10.95}{8}{6}
+\DeclareMathSizes{10.9}{10.95}{8}{6}
+\DeclareMathSizes{10.7}{10.95}{8}{6}
+\DeclareMathSizes{10.4}{10}{7}{5}
+
+\newcommand{\tabstart}[1]{\par\begingroup\sffamily\fontsize{10.5}{12.9}\selectfont
+\setlength{\tabcolsep}{2.8pt}\setlength{\parskip}{0pt}\vspace{4pt}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\tabstop}{\bottomrule\end{tabular*}\par\endgroup\vspace{2pt}}
+\newcommand{\startsection}[3]{\newpage\sect{#1}{#2}{#3}}
+\newcommand{\strong}[1]{{\sffamily\bfseries #1}}
+\newcommand{\tic}{TIC~311699919}
+\newcommand{\rv}{\mathrm{RV}}
+\DeclareMathSizes{11.7}{12}{8}{6}
+\DeclareMathSizes{10.5}{10.95}{8}{6}
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\color{ink}\thispagestyle{empty}
+\pdfbookmark[0]{Abstract}{abstract}
+{\sffamily\small\color{navy}TESS EXPLORER\hfill RESEARCH PREPRINT\par}
+\vspace{12pt}
+{\bfseries\fontsize{23.3}{27.5}\selectfont\raggedright
+Testing Gaia orbital phases with TESS\\eclipse timings in 20 selected systems\par}
+\vspace{2pt}
+{\sffamily\fontsize{14.2}{17}\selectfont\color{muted}A spectroscopic and timing study of \tic\par}
+\vspace{12pt}
+{\sffamily\large\authorline\hfill\small 30 December 2026\par}
+\vspace{10pt}
+{\bfseries\fontsize{17}{20}\selectfont Abstract\par}
+\papertext
+An outer companion can shift the observed times of eclipses by changing the light travel distance. We test the orbital phases of 20 selected Gaia DR4 astrometric binaries using 3,453 primary eclipses from TESS. In 15 systems the catalogue shape improves prediction in withheld observing seasons and outperforms at least 95\% of sinusoids restricted to distant phases. Repeating this test after rotating each orbit gives an expectation of 5.68 systems. Allowing all sinusoidal phases yields nine against 1.22 expected. Five systems pass a separate test comparing predictions with shifted copies of the eccentric orbit. These are conditional comparisons within a selected sample.
+
+For \tic, velocities extracted from 35 Gaia spectra predict primary eclipse times with a seasonal error of 48.0~s at 378.29~d and 262.5~s at 365.25~d under matched circular models. The errors fall to 44.0 and 48.5~s, respectively, when we omit the final season, in which three Quick-Look Pipeline products show timing discrepancies. A second window near 681~d predicts the eclipses well but fits the velocities poorly. Spectral blending, limited sampling and conflicting mass estimates leave the proposed third component unconfirmed.
+
+{\small\sffamily\color{muted}Eclipsing binaries \enspace$\cdot$\enspace Astrometry \enspace$\cdot$\enspace Radial velocities \enspace$\cdot$\enspace Stellar multiplicity\par}
+\vfill
+\jump{contents}{Contents}
+{\bfseries\fontsize{16}{18}\selectfont Contents\par}
+\begingroup\fontsize{11.7}{14.6}\selectfont\setlength{\parskip}{3.65pt}
+\entry{sample}{1}{Sample and scientific question}
+\entry{method}{2}{Timing measurements and orbital models}
+\entry{controls}{3}{Calibration of the phase tests}
+\entry{cohort}{4}{Results for all 20 systems}
+\entry{robust}{5}{Sensitivity to selection and prior evidence}
+\entry{spectra}{6}{Spectroscopic tests across the sample}
+\entry{case}{7}{TIC 311699919, eclipse times and competing periods}
+\entry{time}{8}{Time standards and the final TESS season}
+\entry{physics}{9}{Physical interpretation and follow-up}
+\entry{close}{10}{Conclusions and data availability}
+\entry{refs}{}{References}
+\endgroup
+\startsection{sample}{1}{Sample and scientific question}
+A periodic displacement along the line of sight can be measured twice. Its projected position changes eclipse arrival times, while its time derivative produces a radial velocity (RV) \citep{Irwin1952,Borkovits2016}. Astrometry supplies a period and orbital phase but follows the centre of light. Its amplitude and the sign of its line-of-sight projection need not describe the eclipsing pair. We therefore separate a timing test with a free signed scale from a prediction that uses spectroscopic information.
+
+TESS eclipse timing has already been compared with Gaia astrometric solutions \citep{Boubee2026,Roberts2026,Badul2026}. We ask how strongly a phase comparison depends on its controls and whether the physical scale can be recovered for one near-annual orbit. Our unit is one TESS Input Catalog (TIC) identifier \citep{TIC2019}. One target may contain several stars.
+\subt{From the parent search to 20 targets}
+We searched one primary sector per target with box least squares \citep{BLS2002}, using TESS Quick-Look Pipeline (QLP) photometry \citep{TESS2015,QLP2020}. Of one million distinct targets, 990,000 came from 30-minute observations in sectors 1--13. The others used 200-s photometry. The search covered 1.35--10.25~d with box durations of 1.5--4~h. We sampled archive listings subject to coverage cuts. We measured the excess of the refined signal-to-noise ratio over the median of 2,301 trial frequencies in units of their robust scatter. The initial threshold was 6.057, rounded here. The parent catalogue is neither volume limited nor complete.
+
+\capline{Table 1.}{Cumulative selection from archived measurements. The pixel-location and long-period requirements first enter together in the row with 151 targets.}
+\tabstart{lr}
+Selection & TIC identifiers\\ \midrule
+Initial score and two positive local dips & 40,490\\
+Signal-to-noise $\geq9$ and three event depths $>35\%$ of box depth & 20,965\\
+Second-sector measurement available &19,896\\
+Second-sector score, two dips and period agreement within 1\% &15,415\\
+Predicted minima agree to within one hour in the second sector &5,649\\
+Long Gaia solution and target-centred difference image &151\\
+Gaia solution type \texttt{Orbital}, match $<1''$, $\sigma_P/P<0.20$ &109\\
+Two resolved minima in each of the selected sectors &53\\
+Consistent deeper minimum and second-minimum phase &20\\
+\tabstop
+
+Among 5,649 repeats, 1,443 had a reliable flux-difference peak within 0.35 TESS pixel of the target and 520 had a long Gaia solution. We required $P_{\rm Gaia}>\max(30\,{\rm d},10P_{\rm box})$, excluding eclipse-only solutions. Gaia DR4 provides the astrometric elements \citep{Gaia2016,GaiaDR4,GaiaNSS}. The final comparison of the inner secondary phases, within 0.05 cycle, removed no further targets. The outer phase was absent from these cuts. Inspection informed the screening criteria and the choice of \tic\ for detailed analysis.
+
+\startsection{method}{2}{Timing measurements and orbital models}
+\subt{Building the timing series}
+We used full-frame image cutouts from TESScut. We subtracted a local sky level, weighted pixels about the target with a Gaussian of width 0.82 pixel, and fitted a symmetric eclipse template, a time displacement, a depth and a local linear baseline. The profiles account for exposure duration. We analysed primary and secondary eclipses separately. A median over accepted events in a sector normally requires two events. For TIC~173758538 and TIC~402016727, with outer periods below 260~d, the original reduction used bins of width $0.1P_{\rm Gaia}$ within sectors and allowed single events. All trials retained those bins.
+
+The primary series comprises 3,453 eclipses in 347 bins from 297 target--sector combinations. Another 307 bins contain secondary minima. The two eclipsing pairs in TIC~278956474 \citep{Rowden2020} share one catalogue source. We count the first pair once. Gaps longer than 110~d between bin epochs define observing seasons.
+
+\subt{A signed delay template}
+We use BTJD, the barycentric Julian date on the TDB scale minus 2,457,000. Gaia periods are multiplied by $1-1.550519768\times10^{-8}$ to convert TCB intervals to TDB. Periastron epochs are converted from the catalogue reference epoch. At predicted bin time $t_i$, the mean anomaly $M_i$, eccentric anomaly $E_i$ and dimensionless displacement $z_i$ obey
+\begin{align}
+ M_i &= 2\pi[(t_i-T_{\rm peri})/P+u]=E_i-e\sin E_i,\\
+ z_i &= (\cos E_i-e)\sin\omega+\sqrt{1-e^2}\sin E_i\cos\omega .
+\end{align}
+Here $u=0$ denotes the catalogue phase. Changing $u$ shifts the orbit in cycles. At fixed $P,e,\omega$ we fit the median timing offset $y_i$ in seconds by ordinary least squares,
+\begin{equation}
+ y_i=\alpha+\beta N_i+A z_i+\epsilon_i ,
+\end{equation}
+where $N_i$ is the median eclipse cycle. The null ephemeris sets $A=0$. A signed coefficient permits both orientations of the line of sight. A good fit alone cannot identify the star producing the photocentre motion.
+
+\subt{Prediction with a season withheld}
+For every season $g$ we estimate the linear terms and any free amplitude on the other seasons. We evaluate the held residuals $r_i$ with equal weight per season,
+\begin{equation}
+ R=\left[\frac{1}{G}\sum_{g=1}^G\frac{1}{n_g}\sum_{i\in g} r_i^2\right]^{1/2}.
+\end{equation}
+In-sample RMS instead weights bins equally. Eclipse templates and starting ephemerides are shared across folds. These retrospective errors are conditional on that extraction.
+
+\startsection{controls}{3}{Calibration of the phase tests}
+\subt{What counts as a competing phase?}
+We regress the orbit sampled at the observed epochs on a sine and cosine of the same period, including the linear ephemeris. The resulting sinusoidal phase is the origin of a grid of 720 offsets. At each offset we refit a signed sinusoidal amplitude and the two linear terms to the primary times. A competitor succeeds when its in-sample RMS is no larger than that of the Gaia shape.
+
+The \textbf{distant} comparison restricts offsets to 0.15--0.35 or 0.65--0.85 cycle. The implementation retains 289 grid points at the numerical boundaries. A signed amplitude makes phases half a cycle apart equivalent. Repeating the comparison with 145 distinct orientations including both endpoints gives the same decisions. The \textbf{full} comparison admits all phases. We retain a target if at most 5\% of competitors succeed. The combined rule additionally requires $R_{\rm orbit}<R_{\rm linear}$.
+
+\plot{controls}{1}{Number of systems passing each timing rule. Filled circles show the observed counts. Open circles give expected counts after rotation of each orbit. Seasonal gain means a lower held-season error than the linear ephemeris. The rows overlap.}
+
+\subt{Calibrating the complete rule}
+For each target $j$ we rotate the catalogue mean anomaly by $u_k=(k+0.5)/32{,}768$ turns, $0\leq k<32{,}768$. At every rotation we recompute the sinusoidal origin, phase competition and seasonal fits. With measured times and observing windows fixed, let $q_j$ be the fraction of rotations passing the rule. The expected count under uniform phases is $\sum_j q_j$. This expectation needs no independence across targets.
+
+Restricting the competing phases removes many close alternatives. The combined distant rule passes 15 targets against an expectation of 5.68, with individual $q_j$ from 0.022 to 0.479. The full rule passes nine against 1.22. Thus the 5\% threshold describes a within-target comparison. It does not imply a 5\% chance of passing the complete rule.
+
+
+\startsection{cohort}{4}{Results for all 20 systems}
+The Gaia shape reduces held-season RMS relative to the linear ephemeris for 16 targets. TIC~355307957 illustrates why the prediction requirement matters. It passes the distant-phase threshold, yet its prediction error increases from 255.0 to 272.6~s. Conversely, TIC~357909489 improves on the linear forecast but admits many competitive phases.
+
+\capline{Table 2.}{Timing-only results. $P$ is the Gaia period (days), $n$ counts primary eclipses, $b$ counts bins and $G$ counts seasons. $R_0$ and $R_z$ are held-season RMS values (seconds) for the linear and signed-amplitude fits. D and F require seasonal improvement plus the distant or full sinusoid rule. The last two columns give percentages of shifted Keplerian shapes as good as the nominal shape.}
+\begingroup\renewcommand{\arraystretch}{1.13}
+\tabstart{lrrrrrrccrr}
+TIC & $P$ & $n$ & $b$ & $G$ & $R_0$ & $R_z$ & D & F & Fit \% & Held \%\\ \midrule
+\tableinput timings.tex
+\tabstop\endgroup
+
+\subt{Shifting the entire orbit}
+As a separate test, we compare the catalogue template with the same eccentric curve at the 32,768 shifted phases. We re-estimate its signed amplitude either on all bins or within each training fold. This removes the shape advantage an eccentric orbit may have over a sine. Seven targets have a fit fraction at or below 5\%. Five meet that threshold on the seasonal score and improve on a straight line. They are TIC~75048532, 180946587, 260503860, 260608573 and 278956474. Three of the five also pass the in-sample test.
+
+For \tic, only 0.275\% of shifts match the in-sample fit, the lowest fraction in this list. Its held fraction rises to 11.38\%. Its RMS ratio of $12.46/127.20=0.098$ ranks fourth. The choice of statistic therefore changes which target merits follow-up.
+
+\newpage
+\more{atlas}{The observed timing series}
+\plot{targets}{2}{Primary offsets from a fitted linear ephemeris for the 20 TIC identifiers in Table~2. Blue dots are bin medians. Orange ticks give the fitted signed Gaia displacement after removal of its linear projection. The horizontal line is zero. Each panel has its own time and vertical limits. The upper right annotation gives the symmetric range in seconds. Endpoints are rounded BTJD. Close epochs can overlap.}
+
+TIC~260503860 spans 42 bins and has a particularly small seasonal error of 4.7~s. In contrast, TIC~392632071 has seven bins over three seasons and a seasonal error of 692.6~s. In-sample structure in a sparse series can depend strongly on one season. Figure~2 shows the fitted values only. Table~2 gives the prediction test.
+
+\startsection{robust}{5}{Sensitivity to selection and prior evidence}
+\subt{An independent calculation of the phase coverage}
+A second implementation solves Kepler's equation by bisection and integrates over the competing sinusoidal phase analytically. After removal of the two linear terms, let $B$ contain the sine and cosine columns, $\tilde y$ be the residual data, and $d$ be the reduction in squared residuals obtained by fitting the chosen orbit. A sinusoid with unit coefficient direction $\vec{v}=(\cos\theta,\sin\theta)^{\rm T}$ matches that gain when
+\begin{equation}
+ \vec{v}^{\rm T}
+ [(B^{\rm T}\tilde y)(B^{\rm T}\tilde y)^{\rm T}-d\,B^{\rm T}B]
+ \vec{v}\ \geq\ 0 .
+\end{equation}
+The allowed arc is measured modulo $\pi$. We intersect it with the distant interval or use the full arc. With 8,192 orbital rotations, continuous sine phases and TDB intervals throughout, the expected distant count is 5.69. The discrete replay retained the original catalogue period in the sine calculation. Both implementations recover 15 passes.
+
+\capline{Table 3.}{Sensitivity of the combined criteria. Each entry gives the observed count and the expected count under rotation. Variants reuse timing data and are correlated.}
+\tabstart{lrrr}
+Continuous sine comparison & Targets & Distant & Full cycle\\ \midrule
+All targets & 20 & 15 / 5.69 & 9 / 1.21\\
+Exclude seven previously flagged systems &13&8 / 3.59&5 / 0.85\\
+Exclude two targets with subdivided sectors &18&13 / 5.06&8 / 1.06\\
+Exclude \tic &19&14 / 5.46&8 / 1.13\\
+Eligible for the sector deletion test &14&12 / 4.39&7 / 0.83\\
+Same targets after deleting the search sectors &14&10 / 3.91&4 / 0.75\\
+\tabstop
+
+\subt{What the exclusions remove}
+The seven exclusions cover different levels of prior evidence. TIC~278956474 is an established pair of binaries \citep{Rowden2020}. TIC~45523745 has a dedicated timing analysis \citep{Nilsson2026}. TIC~260503860 and TIC~355702950 appear in earlier searches, the latter with marginal evidence \citep{Badul2026,Boubee2026}. TIC~152319433 and TIC~260608573 occur in a prior compilation \citep{Compendium2026}. TIC~180946587 meets an earlier RV excess criterion \citep{Bashi2024}. This exercise cannot establish novelty for the other thirteen.
+
+We also removed both sectors that defined each target's selection. Fourteen retained at least three seasons and three training bins in every fold. \tic\ failed that requirement because one training set contained only two bins. Templates and starting ephemerides remained fixed. The deletion tests sensitivity to which bins enter the analysis.
+
+\startsection{spectra}{6}{Spectroscopic tests across the sample}
+We applied one two-profile model to 779 Gaia Radial Velocity Spectrometer (RVS) spectra \citep{GaiaRVS,GaiaEpoch}. We fitted Gaussian Ca\,{\sc ii} and Paschen features in four 97-sample windows centred near 850.035, 854.444, 866.452 and 860.075~nm. A local constant and slope were projected out. Training used a common velocity zero point, a sinusoidal short orbit for the first profile and zero long-period variation. We left out blocks separated by gaps greater than one day and fitted each held spectrum with both velocities free within $95$~\kms\ of their starting values. The first profile supplies the velocities in Table~4.
+
+\capline{Table 4.}{Spectral diagnostics and primary timing predictions. $n$ spectra in $B$ blocks, $T$ unsuccessful training blocks and $V$ unsuccessful velocity fits. $E_1,E_2$ count velocities within 0.01~\kms\ of the corresponding search limit. Errors (s) use an annual circle, catalogue-period circle or eccentric template. The last column shifts the eccentric template at fixed RV scale.}
+\begingroup\renewcommand{\arraystretch}{1.1}
+\tabstart{lrrrrrrrrrr}
+TIC & $n$ & $B$ & $T$ & $V$ & $E_1$ & $E_2$ & Year & Circle & Ecc. & Phase \%\\ \midrule
+\tableinput velocity.tex
+\tabstop\endgroup
+
+Only \tic\ has no convergence or boundary flags. We retained all fits for transparency and repeated the test without flagged epochs, retaining 577 spectra. The profile model was developed for this target. It can fail for a different line mixture, so the rankings diagnose sensitivity rather than physical multiplicity. For example, TIC~260503860 has a 4.7~s timing-only forecast but a 622.8~s eccentric RV forecast. Its second spectral profile reaches the velocity bound at 16 of 35 epochs.
+
+Four targets have eccentric phase fractions below 5\%. By this measure \tic\ ranks third, behind TIC~152319433 and TIC~278956474. Repeating the profile extraction with the initial linear ephemeris changes its rank to fourth. A small phase fraction can occur even for a poor absolute prediction, as in TIC~278956474.
+
+
+\startsection{case}{7}{A closer look at TIC 311699919}
+\tic\ (TYC~9448-1702-1) is a previously identified eclipsing pulsator \citep{Kahraman2023,IJspeert2024}. Gaia DR4 source 5776922950917344640 has separate SB1 and astrometric solutions at 2.037849 and 378.28659~d \citep{GaiaSB1,GaiaNSS}. We test whether the same eclipsing pair participates in both motions.
+
+The TESS difference peak lies 0.130 pixel from the target. Neighbour TIC~311699918 (D) is just 0.18 pixel away. Gaia resolves them. The four faintest of 100 Gaia $G$ measurements of the target occur within 0.030~d of predicted primary minima and are 2.38--3.59\% below the median flux. In three pairs of visits within two seconds, D remained within 0.14\% of its median. These observations locate the deep eclipses but still allow dilution by D.
+
+\plot{eclipses}{3}{Eclipse offsets after a separate linear fit to each series. Error bars show the measurement uncertainty. The orange marks use the eccentric Gaia template scaled by the velocities, with its fitted linear trend removed. Epochs are ordered by sector, with unequal intervals in time.}
+
+\capline{Table 5.}{Seven sectors over four seasons. Times are seconds relative to the primary or secondary linear ephemeris. Errors on a median of $n$ events use $1.253/\sqrt{n}$ times the larger of the median fit error and 1.4826 times the median absolute deviation.}
+\tabstart{lrrrrrrr}
+Sector &12&13&39&66&100&101&102\\ \midrule
+Primary & $-72.5$ & $-119.8$ &123.7&257.7&$-61.6$&$-62.1$&$-65.4$\\
+Error &35.2&29.2&21.0&18.8&16.3&21.4&24.0\\
+RV model & $-74.9$ & $-102.4$ & 109.7 & 245.7 & $-55.6$ & $-79.0$ & $-43.5$\\
+Secondary & $-129.5$ & $-76.9$ &166.9&220.4&$-116.7$&$-78.5$&14.3\\
+Error &75.0&69.5&78.5&33.0&37.4&47.1&54.9\\
+RV model & $-65.5$ & $-111.7$ & 114.4 & 235.2 & $-56.1$ & $-75.7$ & $-40.6$\\
+\tabstop
+
+We retained 48,714 cadences and 80 eclipses of each type. The starting period was 2.037808771~d with epoch BTJD~2375.6358326 and secondary phase 0.5006493. Sectors 12 and 13 form the first season, sectors 39 and 66 each stand alone, and sectors 100--102 form the last. The last three medians therefore represent one observing season.
+
+For the spectroscopic prediction in Figure~3, the in-sample RMS is 14.41~s for the primary and 46.26~s for the secondary. Freeing the timing scale lowers the primary RMS to 12.46~s. Both numbers for the primary use all seven bins. The prediction tests that follow refit the ephemeris without the season being scored.
+
+\newpage
+\more{scale}{Can the velocities predict the delay?}
+We label the profile tracking the short period A, its eclipsing partner B and the second, broader profile C. These are working assignments. We have no stable, separately measured spectrum of B. For each trial period $P$ we fit the extracted A velocities to a constant, short-period sine and cosine, and $a\cos wt+b\sin wt$, with $w=2\pi/P$ in radians per day. For positive recession velocity the integrated long-period displacement gives a delay in seconds,
+\begin{equation}
+ \tau(t)=\frac{86400}{wc}\left[a\sin wt-b\cos wt\right].
+\end{equation}
+We use $c$ and the fitted coefficients in \kms. We subtract this prediction and fit only $\alpha,\beta$ to the training timings. For the eccentric test we use $K[\cos(\nu+\omega)+e\cos\omega]$ in the velocity fit, with $\nu$ the true anomaly. Then $A=86400PK\sqrt{1-e^2}/(2\pi c)$ in equation (3). The catalogue gives $e=0.15979\pm0.03648$, $\omega=34.52^\circ\pm20.10^\circ$ and periastron at BTJD~$832.52\pm20.60$. The formal period error is 1.05~d. We fix these elements at their central values in the phase tests. The uncertainties can be correlated.
+
+\capline{Table 6.}{Seasonal prediction errors in seconds. The 22-spectrum cut retains unflagged transits with projected across-scan separation from D above $1.77''$. In these rows the cut applies to the velocities after profile training. The eccentric rows here use the initial short ephemeris for the RV regression.}
+\tabstart{lrr}
+Model & Primary & Secondary\\ \midrule
+Linear ephemeris &395.7&393.8\\
+Quadratic ephemeris &222.0&40.6\\
+Catalogue shape with scale fitted to the timings &111.9&112.8\\
+Circular, 365.25~d, 35 spectra &262.5&247.6\\
+Circular, 378.29~d, 35 spectra &48.0&70.5\\
+Circular, 365.25~d, 22 spectra &275.3&258.7\\
+Circular, 378.29~d, 22 spectra &23.6&52.8\\
+Eccentric catalogue shape, 35 spectra &27.7&58.8\\
+Eccentric catalogue shape, 22 spectra &19.6&55.1\\
+\tabstop
+
+The matched circular comparison favours the Gaia period in all four primary seasons. The quadratic baseline predicts secondary minima more accurately than the eccentric RV prediction. The initial ephemeris yields $K=20.8204$~\kms, $A=356.62$~s and $R=27.73$~s for the primary series. The refined short phase stored with the velocities gives $K=20.8325$~\kms\ and $R=27.53$~s (Table~4). Re-extracting all spectra with the initial short ephemeris gives circular errors of 47.9 and 262.5~s, limiting concern that the previously refined ephemeris imposed the result.
+
+\newpage
+\more{frequency}{The second period window}
+We scanned 12,001 evenly spaced frequencies from $1/1500$ to $1/60$~d$^{-1}$, refitting the circular velocity model and predicting the same seven primary medians. Sixty-three grid points match or improve on the 47.97~s score at the exact catalogue period. They fall within 374.44--378.21~d and 673.25--698.97~d. Grid endpoints are not confidence limits. Adjacent trials are highly correlated.
+
+\plot{periods}{4}{Part of the circular scan. The logarithmic upper panel measures eclipse prediction error. The lower panel measures the residual scatter of the 35 extracted velocities. Dots mark the exact catalogue period and a point near the timing minimum in the second window.}
+
+At 681.2~d the timing error falls to 27.39~s, but the velocity residual RMS is 12.81~\kms, close to the 13.94~\kms\ without a slow term. At 378.29~d it is 4.82~\kms. The fitted velocity semi-amplitudes are 8.70 and 20.82~\kms, respectively. A good timing prediction alone leaves this period ambiguity.
+
+\subt{Separate fits at the catalogue period}
+An independent circular fit to 80 primary events gives an equivalent $K=21.47\pm1.90$~\kms. We add 12~s in quadrature to the local errors, then rescale by $\sqrt{151.16/76}=1.41$. The spectra give $20.82\pm1.44$~\kms\ from 20,000 bootstrap resamples of 27 time blocks. The timing-to-RV amplitude ratio is $1.031\pm0.116$ and the phase lag is $-0.44^\circ\pm5.95^\circ$. Here a positive lag shifts the predicted timing wave later.
+
+Replacing the local timing errors with a seven-sector jackknife increases the two uncertainty estimates to 0.228 and $13.57^\circ$. The jackknife measures sensitivity to coverage. It cannot calibrate common template errors.
+
+\newpage
+\more{alternatives}{What limits the phase agreement?}
+\subt{Conditional and joint fits}
+With seven equally weighted primary medians and the eccentric catalogue phase fixed, the timing amplitude is $1.061\pm0.052$ times the 356.62~s velocity coefficient. Fixing that coefficient instead gives a shift of the periastron epoch of $-2.24^\circ\pm2.67^\circ$ in mean anomaly units, positive for a later epoch. Fitting both gives $1.071\pm0.119$ and $+0.50^\circ\pm5.09^\circ$. Three residual degrees of freedom remain. These local uncertainties condition on the catalogue geometry.
+
+Fitting the eccentric phase in each data set separately changes the comparison. With all 80 events and local errors the ratio is $0.932\pm0.110$ and the lag is $-9.31^\circ\pm6.26^\circ$. The near-zero lag of the circular calculation depends on the adopted shape and weighting.
+
+\capline{Table 7.}{Trials with a held primary error no larger than the reference. The circular and eccentric thresholds are 47.97 and 27.53~s. These trials test different aspects of the data.}
+\tabstart{llrr}
+Control & Threshold model & Matches & Trials\\ \midrule
+Rotate the slow RV sinusoid & Circular &3,402&65,536\\
+Shift periastron at fixed signed scale & Eccentric &1,475&65,536\\
+Foreign orbit, donor coefficient & Eccentric &7&3,601\\
+Foreign orbit, target coefficient & Eccentric &22&3,601\\
+Permute individual RV residuals & Circular &0&20,000\\
+Flip residual signs by time block & Circular &12&20,000\\
+\tabstop
+
+The randomisation seed combines 20261230 and the TIC identifier. The donor pool uses 100--1500~d orbits from Boub\'ee \citep{Boubee2026}. We allowed the better of two delay signs. The direct sign alone yields four and ten matches. Most donor scales trace photocentres. The permutation and sign tests act on residuals after removing the constant and short-period terms, then refit the velocity model. They assume exchangeability or blockwise sign symmetry. Zero matches in a finite run cannot establish a zero rate.
+
+\subt{An annual null for the spectra}
+A separate test uses the difference of the two fitted velocities. We fit a one-year sinusoid, form residuals with each time block omitted, flip signs by block and add the residuals back to the annual fit. In a separate scan from 30 to 2,000~d, the maximum improvement over a year matches or exceeds the observed gain in 178 of 20,000 draws for all 27 blocks, rising to 3,188 of 20,000 for the stricter 17 blocks. This dependence on data quality weakens an interpretation based on spectroscopy alone. None of the fractions in Table~7 estimates the probability of a false classification for this star.
+
+
+\startsection{time}{8}{Time standards and the final TESS season}
+The SPOC cutouts already contain a barycentric correction for a reference direction. We form spacecraft time $u_{\rm sc}={\rm TIME}-{\rm TIMECORR}$ and add $\vec{r}_{\rm TESS}(u_{\rm sc})\cdot\hat n/c$ for the target direction using JPL Horizons, with units converted to days. Replacing the archive term changes accepted timestamps by $-40.17$ to $+42.42$~s. The full projected correction reaches 295.48~s. Fitting the projected Earth delay as a free template gives a primary RMS of 92.88~s, compared with 12.46~s for the Gaia shape. Refitting all 80 primary eclipses at the original reference direction gives circular errors of 75.9 and 289.4~s at 378.29 and 365.25~d. Removing the entire delay reverses their ordering to 197.3 and 113.4~s.
+
+\plot{times}{5}{Matched exposures in the last three sectors. Blue bars span the minimum to maximum QLP minus target-corrected SPOC time. Filled dots mark medians. Open circles compare QLP with spacecraft time before the target correction.}
+
+We retrieved seven products from \href{https://archive.stsci.edu/hlsp/qlp}{MAST}. From sector 94, QLP uses the \href{https://arxiv.org/abs/2301.03704}{TESS--Gaia Light Curve method of Han and Brandt}. The late sectors have also been flagged in a timing diagnostic \citep{Liang2026}. We aligned 32,568 exposures by cadence number and gaps before quality cuts. After SPOC filtering we compared 31,134 matched timestamps. First differences of the two flux series correlate most strongly at zero lag ($r=0.86,0.77,0.84$). Median QLP offsets from target time are $-56.53$, $-182.80$ and $-108.76$~s. These comparisons concern the specific archived products and do not establish which absolute time standard is correct.
+
+\capline{Table 8.}{Circular prediction errors for the same 62 primary minima measured in both reductions. The last row assigns the corrected SPOC times to QLP aperture flux in sectors 100--102 only. Each row recomputes median cycles and epochs.}
+\tabstart{lrr}
+Photometry and clock &378.29~d &365.25~d\\ \midrule
+TESScut at the target direction &43.7 s&238.5 s\\
+QLP simple aperture flux as archived &93.4 s&291.0 s\\
+QLP with matched late times &29.4 s&210.4 s\\
+\tabstop
+
+For 35 early primary events, the mean QLP minus TESScut shift is $+0.6\pm5.4$~s. For 27 late events it is $-114.7\pm16.0$~s, falling to $-1.0\pm6.9$~s on the common time axis. Errors are standard errors of paired differences. These reductions share exposures.
+
+Removing sectors 100--102 from the original sample reduces the period contrast to 44.0 versus 48.5~s. Four medians remain, with only two training points in one fold. The early seasons alone provide little leverage against an annual signal.
+
+\startsection{physics}{9}{Physical interpretation and follow-up}
+\subt{One possible configuration}
+A joint model uses 81 accepted along-scan positions, 14 sector timings and spectral pixels at 35 epochs. It fits parallax and a photocentre ellipse, two profiles with common systemic velocity and a shared eclipse delay. The short velocity term acts on A. The outer velocities of AB and C have opposite signs. The empirical spectral loss and working timing errors make its uncertainties conditional on the adopted model.
+
+The fit gives $P=378.00\pm0.59$~d, $e=0.145\pm0.029$, $i=100.6^\circ\pm2.8^\circ$ and a photocentre semimajor axis of $0.421\pm0.019$~mas. A constrained annual solution reaches its upper semimajor-axis limit. Relaxing the bounds still gives a primary RMS of 104.9~s versus 17.1~s for the free fit. This comparison tests a strictly periodic annual orbit. A changing annual systematic remains plausible given only four seasons.
+
+The single-template Gaia velocities predict a primary timing error of 403.0~s using the eccentric shape. The joint two-profile fit assigns $K_{AB}=21.21$ and $K_C=23.01$~\kms. Only if these trace the two centres of mass does the standard double-lined mass relation apply,
+\begin{equation}
+ M_{ABC}=\frac{P(K_{AB}+K_C)^3(1-e^2)^{3/2}}{2\pi G_{\rm N}\sin^3 i}.
+\end{equation}
+In consistent units it gives $3.45\,\Ms$. An illustrative coeval model using MIST tracks \citep{MIST2016} instead gives $4.81\,\Ms$ and predicts $\Delta I=1.59$ mag between D and the unresolved source. SOAR measured $2.9$ mag \citep{SOAR2022}. Passband and contamination differences warrant caution. These discrepancies preclude reliable component masses or a claim that the neighbour belongs to the system.
+
+\subt{A test with resolved spectroscopy}
+Obtain high-resolution spectra at opposite inner quadratures to search for B and isolate D separately, then repeat the same inner phase to test the slow motion. Table~9 gives illustrative midpoints at Siding Spring. The alternatives are the free and bounded annual joint models, distinct from the circular timing tests.
+
+\tabstart{lrrr}
+2027 UTC & Inner phase & Free $v_A-v_C$ & Annual $v_A-v_C$\\ \midrule
+May 2, 13:29 &0.250&$-62.60$&$-67.33$\\
+May 3, 13:56 &0.750&111.96&102.11\\
+July 1, 16:19 &0.750&135.47&67.27\\
+October 3, 10:15 &0.750&73.15&53.38\\
+\tabstop
+\capline{Table 9.}{Forecast velocity differences in \kms. The May 3 to July 1 change has opposite signs, $+23.51$ and $-34.84$~\kms. The test requires the same line systems at both visits.}
+
+\startsection{close}{10}{Conclusions and data availability}
+\subt{What the comparison establishes}
+Within these 20 targets the catalogue phases agree with the timing series more frequently than the calibrated rotations predict. This excess persists after dropping seven previously flagged systems and in the subset that permits removing the search sectors. The yield falls from 15 to nine when nearby sinusoidal phases enter the comparison. With the full eccentric waveform compared on omitted seasons, five systems pass. These counts describe the performance of different rules on the same stars.
+
+In particular, $15-5.68$ does not estimate the number of genuine triples. The rotation test conditions on the measured time series, sampling, fixed orbital elements and selection. It does not repeat the search over a million targets, integrate over catalogue covariances or account for choices made after inspection. The pass rate in a control experiment has a different denominator from the estimated contamination of a selected catalogue \citep{Roberts2026}.
+
+For \tic, the main evidence is the agreement of the scale and phase of primary timings with those inferred from a particular velocity component. The broad-profile identity, the weaker secondary timings, the timestamp discrepancy and the concentrated seasonal leverage limit that inference. Independent eclipse timings and spatially separated spectroscopy can test the proposed association. We retain a candidate hierarchical triple interpretation.
+
+\subt{Data and code}
+The accompanying TESS Explorer 0.6.0 distribution includes the repeat catalogue, primary and secondary event tables, Gaia orbital elements, 779 epoch spectra, the seven QLP files for \tic, timing controls, observing forecasts and scripts. Its reproduction guide distinguishes checks from stored data, velocity re-extraction and the additional physical fits. It does not include one million original light curves or all full-frame cutouts. The source manifests identify archive products and file digests.
+
+\subt{Acknowledgements and disclosures}
+The NASA Science Mission Directorate funded TESS. We used the TESS Science Office at MIT Quick-Look Pipeline high-level science products distributed by MAST at STScI \href{https://doi.org/10.17909/t9-r086-e880}{(DOI 10.17909/t9-r086-e880)}, SPOC full-frame products and TESScut. We used ESA Gaia mission data processed by the Gaia Data Processing and Analysis Consortium. National institutions, particularly those participating in the Gaia Multilateral Agreement, fund DPAC. We acknowledge JPL Horizons, CDS and the authors of the comparison catalogues.
+
+OpenAI Codex assisted with analysis code, numerical checks, figures and drafting. This research preprint has not been peer reviewed. The author's text and original figures are available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The software uses the MIT licence. Third-party products retain their source terms.
+
+\newpage
+\jump{refs}{References}
+\begingroup\fontsize{10.2}{12.2}\selectfont
+\interlinepenalty=10000\relax\renewcommand{\refname}{\color{ink}References}
+\setlength{\bibsep}{2.6pt}\setlength{\parskip}{0pt}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi #1}}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\endgroup
+\end{document}

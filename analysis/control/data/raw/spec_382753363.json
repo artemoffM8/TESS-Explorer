@@ -1,0 +1,10 @@
+{
+  "name": "spec_382753363",
+  "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&ID=6058718400943128064&RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&FORMAT=fits&DATA_STRUCTURE=DATAMODEL_STANDARD&USE_ZIP_ALWAYS=true",
+  "date": "2026-12-29T21:39:43Z",
+  "status": 200,
+  "result": 0,
+  "error": "",
+  "size": 585725,
+  "sha256": "7b4cf850a907e765e23d685b5b7d9162e34516dfb526122ddf0fef4d5e5db1c8"
+}

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TESS Explorer</title>
+<style>:root{color-scheme:light;--ink:#141a22;--muted:#46596c;--navy:#173b60;--blue:#0068a3;--orange:#ba5000;--rule:#d8e0e7;--pale:#edf4f9;--pad:clamp(16px,4vw,56px);--size:clamp(230px,24vw,310px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:white;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.container{max-width:1300px;padding-inline:var(--pad);margin:auto}
+h1,h2,p,dd,dl{margin:0}
+.flex{display:flex;align-items:center;gap:14px}
+.push{margin-left:auto}
+button,select,input{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;min-height:44px;padding:0}
+button,select,summary{cursor:pointer;color:var(--navy);font-weight:500}
+button,select,summary,input{touch-action:manipulation}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#tic:focus{outline:none}
+.icon{display:grid;place-items:center;width:44px;min-width:44px;padding:0}
+.icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75}
+.icon:not(:disabled):hover,.row:hover{background:#f3f6f9;text-decoration:none}
+button.primary,#drawer{white-space:nowrap;color:#fff;background:var(--navy);border-radius:5px;padding-inline:17px;font-size:15px;min-height:40px}
+button.primary:hover,#drawer:hover{background:#0d2b48;text-decoration:none}
+header{height:70px;gap:12px;border-bottom:1px solid var(--rule)}
+.brand{white-space:nowrap;font-size:21px;letter-spacing:-.7px;font-weight:650}
+#lang{margin-left:8px;font-size:15px}
+.title{padding-top:27px}
+h1{font:normal clamp(38px,4vw,54px)/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.032em}
+h2{font-size:clamp(19px,1.55vw,22px);font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.nav{gap:4px;margin-right:-10px}
+.meta,#coords{gap:clamp(14px,2.1vw,30px);color:var(--muted);font-size:15px;flex-wrap:wrap}
+.meta{margin-top:7px;row-gap:4px}
+#coords{row-gap:0}
+#review{color:var(--orange)}
+.visuals{display:grid;grid-template-columns:minmax(0,1fr) var(--size);gap:clamp(34px,5.25vw,72px);margin:38px 0 34px}
+.legend,#pixel{min-height:52px;font-size:15px;gap:27px}
+.legend button{display:flex;align-items:center;gap:8px;white-space:nowrap;line-height:1.25}
+.legend button::before{content:"";width:9px;height:9px;background:currentColor;box-sizing:border-box}
+#c0{color:var(--blue)}
+#c1{color:var(--orange)}
+#c1:before{border:1.65px solid;background:none}
+.legend button[aria-pressed=false]{text-decoration:line-through;color:var(--muted)}
+.legend button[aria-pressed=false]::before{visibility:hidden}
+#plot{height:calc(var(--size) + 32px);width:100%;position:relative}
+#plot svg,#heat svg{display:block}
+#plot svg{cursor:crosshair}
+#tip{position:absolute;z-index:1;pointer-events:none;background:#fff;padding:6px 12px;box-shadow:0 2px 14px #14305322;font-size:14px;border:1px solid var(--rule);top:22%;display:grid}
+#numbers,#location{font-size:15px;min-height:28px;gap:24px;color:var(--muted);margin-top:13px;flex-wrap:wrap;row-gap:4px}
+#numbers b,#location b{font-weight:550;color:var(--ink);white-space:nowrap}
+#sector,#pixel,#limits{font-size:14px;color:var(--muted)}
+#pixel{gap:18px}
+#pixel span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+#pixel svg{width:14px;height:14px;stroke:var(--ink);stroke-width:1.5;fill:none}
+#heat{width:100%;aspect-ratio:1}
+#heat:empty,#heat:empty~#mkeys,#pixel:empty{display:none}
+#scale{display:flex;height:5px;margin-top:6px}
+#scale i{flex:1}
+#limits,#location{justify-content:space-between}
+#location{gap:5px}
+.match{border-top:1px solid var(--rule);padding-top:23px}
+#facts{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);column-gap:clamp(22px,5vw,70px);row-gap:12px;margin:17px 0 20px}
+dt{color:var(--muted);font-size:14px}
+dd{font-size:16px;margin-top:2px}
+#facts div:not(.catalogs) dd{white-space:nowrap}
+.end{justify-content:space-between;align-items:baseline;font-size:15px}
+.end:has(details[open]){flex-direction:column}
+summary{padding:10px 0}
+#info{margin-top:2px;line-height:1.68}
+.downloads{gap:26px;white-space:nowrap}
+footer{color:var(--muted);font-size:14px;padding:14px 0 28px}
+#nothing{padding-block:70px}
+#no{margin-bottom:20px}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:none;border-radius:8px;padding:0;color:inherit;width:min(660px,100%);max-width:calc(100% - 24px);max-height:calc(100dvh - 28px);overflow:auto;scrollbar-width:thin}
+dialog::backdrop{background:rgb(8 25 43 / .38)}
+.inner{display:flex;flex-direction:column;padding:14px 26px 20px;gap:8px;max-height:calc(100dvh - 28px)}
+.inner>*{flex-shrink:0}
+#close{margin-right:-9px}
+#query{border:1px solid #97a8b7;border-radius:4px;padding:7px 10px;width:100%;appearance:none}
+.filters{justify-content:space-between}
+select{max-width:65%;font-size:15px;padding-right:2px}
+#list{overflow:auto;overscroll-behavior:contain;flex:0 1 auto;min-height:52px;scrollbar-width:thin}
+.row{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr .8fr 12px;align-items:center;font-size:14px;text-align:left;white-space:nowrap;color:var(--ink);font-weight:400;padding-inline:7px;gap:8px}
+.row:hover:not(:disabled){text-decoration:none}
+.row span:nth-child(3){text-align:right}
+.row span:nth-child(2){text-align:center}
+.row span:nth-child(4){color:var(--muted);text-align:right}
+.row svg{width:12px;height:12px;stroke:var(--muted);stroke-width:2;fill:none}
+.row[aria-current=true]{background:var(--pale);color:var(--navy)}
+.row:focus-visible{outline-offset:-2px}
+#scope,.pager{font-size:14px;color:var(--muted)}
+.pager{gap:4px;margin-inline-start:-10px}
+#scope{line-height:1.3}
+#reset{display:block;margin:auto}
+@media(max-width:980px){
+ #facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .visuals{gap:28px}
+ .legend{gap:16px}
+ .legend button{font-size:14px}
+ #numbers,#location{font-size:14px;gap:8px}
+ #pixel{gap:8px}
+}
+@media(max-width:719px){
+ .visuals{display:block;margin:28px 0}
+ #plot{height:clamp(235px,50vw,300px)}
+ .map{margin-top:33px;width:min(100%,360px)}
+ .end{align-items:flex-start;flex-direction:column;gap:0}
+ .legend,#pixel{min-height:47px}
+ #numbers,#location{margin-top:6px}
+ .title{padding-top:22px}
+ #numbers{column-gap:17px}
+}
+@media(max-width:620px){
+ .row{grid-template-columns:1.15fr 1fr 1fr 12px}
+ .row span:nth-child(2){display:none}
+ .inner{padding:9px 16px 14px}
+}
+@media(max-width:540px){
+ :root{--pad:17px}
+ #facts{grid-template-columns:1fr;gap:12px}
+ dt{font-size:14px}
+ dd{margin-top:0}
+ .nav{gap:0;margin-right:-10px}
+ .nav button{min-width:40px;width:40px}
+ header{height:61px}
+ header.flex{gap:8px}
+ .brand{font-size:18px}
+ .logo{width:25px;height:25px}
+ #drawer{padding-inline:13px;font-size:14px;min-height:38px}
+ #lang{margin-left:4px;font-size:14px}
+ h1{font-size:clamp(27px,7.9vw,38px)}
+ .title{gap:2px}
+ .meta,#coords{font-size:14px;column-gap:12px}
+ .meta{margin-top:1px}
+ .legend{justify-content:space-between;gap:4px}
+ .legend button{gap:6px}
+ #numbers{justify-content:space-between;gap:5px}
+ .match{padding-top:20px}
+ .map{width:100%}
+ .downloads{gap:18px}
+ .inner{gap:5px}
+ .row{grid-template-columns:1.3fr 1fr 12px;font-size:14px}
+ .row span:nth-child(4){display:none}
+ .filters{gap:5px}
+ select{font-size:14px;max-width:57%}
+ #csv{font-size:14px}
+}
+@media(max-width:378px){
+ :root{--pad:13px}
+ .brand{font-size:16px}
+ .logo{width:21px}
+ .legend button,#numbers{font-size:13px}
+ .legend button{gap:4px}
+ .meta,#coords{font-size:13px;column-gap:9px}
+ #drawer{padding-inline:10px}
+ .inner{padding-inline:12px}
+ .pager{gap:0}
+}
+@media(min-width:981px){
+
+ #facts:has(.catalogs:nth-child(2)){grid-template-columns:auto minmax(0,1fr)}
+ #facts:has(.catalogs:only-child){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:354px){
+ .logo{display:none}
+}
+@media print{
+ button:not(.legend button),header,.nav,.end{display:none!important}
+ .visuals{display:grid}
+ .map{margin:0}
+ #plot,.map,.match{break-inside:avoid}
+ .container{padding:0}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="flex">
+<svg class="logo" width="32" height="32" viewBox="0 0 42 42" aria-hidden="true"><g transform="translate(1 1)"><circle cx="20" cy="20" r="13" fill="none" stroke="#173b60" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="20" ry="7" transform="rotate(-34 20 20)" fill="none" stroke="#0068a3" stroke-width="2"/><circle cx="28" cy="9" r="3" fill="#ba5000"/></g></svg>
+<strong class="brand">TESS Explorer</strong>
+<button id="drawer" class="push" aria-haspopup="dialog" aria-controls="side"></button><button id="lang"></button>
+</header>
+<main>
+<div id="nothing" hidden><p id="no"></p><button id="clear" class="primary"></button></div>
+<article id="detail">
+<div class="flex title"><h1 id="tic" tabindex="-1"></h1><div class="push flex nav"><button id="prev" class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="meta flex"><div id="coords" class="flex"></div><span id="review"></span></div>
+<div class="visuals">
+<section class="chart">
+<h2 id="charttitle"></h2>
+<div class="flex legend"><button id="c0"></button><button id="c1"></button></div>
+<div id="plot" tabindex="0"><div id="tip" hidden></div></div>
+<div id="numbers" class="flex"></div>
+</section>
+<section class="map"><div class="flex"><h2 id="maptitle"></h2><span id="sector" class="push"></span></div>
+<div id="pixel" class="flex"></div>
+<div id="heat"></div>
+<div id="mkeys"><div id="scale"></div><div class="flex" id="limits"></div></div>
+<div class="flex" id="location"><span id="status"></span><span id="offset"></span></div>
+</section>
+</div>
+<section class="match"><h2 id="cross"></h2><dl id="facts"></dl></section>
+<div class="flex end"><details><summary id="method"></summary><p id="info"></p></details>
+<div class="downloads flex"><button id="profile"></button><button id="json"></button></div></div>
+</article>
+</main>
+<footer id="foot"></footer>
+</div>
+<dialog id="side" aria-labelledby="heading">
+<div class="inner">
+<div class="flex"><h2 id="heading"></h2><button id="close" class="push icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<input type="search" id="query" autocomplete="off" autofocus>
+<div class="flex filters"><select id="chooser"></select><select id="sort"></select></div>
+<div id="list"></div>
+<div class="flex pager"><button id="back" class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="page" aria-live="polite"></span><button id="more" class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="csv" class="push"></button></div>
+<p id="scope"></p></div>
+</dialog>
+<script>
+'use strict';
+const data=/*SNAPSHOT*/;
+const $=id=>document.getElementById(id),put=(id,val)=>$(id).textContent=val;
+let ru=true,g='all',sort=0,rows=[],cur=0,page=0,seen=[true,true],series=[],current='311699919';
+const t=(a,b)=>ru?b:a,n=(v,k=0)=>v===''||v==null||!Number.isFinite(+v)?'—':(+v).toLocaleString(ru?'ru':'en-US',{maximumFractionDigits:k,minimumFractionDigits:k});
+const mk=(tag,label,cls='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=label;return e};
+const label=(el,s)=>{el.title=s;el.setAttribute('aria-label',s)};
+const status=r=>r.box_status||'missing';
+const names=()=>({all:t('Strict repeats','Строгие повторы'),near:t('Near target','У цели'),outer:t('Long orbit','Длинная орбита'),review:t('Review set','На проверке'),offset:t('Offset','Смещение'),border:t('Borderline','На границе'),uncertain:t('Uncertain','Неясно'),missing:t('No map','Без карты')});
+const inGroup=(r,k)=>k==='all'||status(r)===k||(k==='review'&&r.review==='1')||(k==='outer'&&r.long_orbit==='1'&&status(r)==='near');
+const counts=Object.fromEntries(Object.keys(names()).map(k=>[k,data.rows.filter(r=>inGroup(r,k)).length]));
+function decode(s){let v=Uint8Array.from(atob(s),x=>x.charCodeAt(0)),a=new DataView(v.buffer).getFloat32(0,true);return Array.from(new Int8Array(v.buffer,4),x=>x===-128?null:x*a/10)}
+function save(name,bytes,mime){
+ let link=mk('a','');link.href=URL.createObjectURL(new Blob([bytes],{type:mime}));link.download=name;
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function csv(name,rs){
+ if(!rs.length)return;
+ let keys=Object.keys(rs[0]),quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ save(name+'.csv',[keys.join(','),...rs.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\r\n')+'\r\n','text/csv;charset=utf-8')
+}
+$('profile').onclick=()=>{let r=rows[cur];csv('TIC-'+current+'-phase',Array.from({length:96},(_,k)=>({phase:phase(k),['S'+r.sector+'_pct']:series[0][idx(k)],['S'+r.sector2+'_pct']:series[1][idx(k)]})))};
+$('json').onclick=()=>save('TIC-'+current+'.json',JSON.stringify({...rows[cur],profiles_pct:series},null,2),'application/json');
+function svg(host,W,H,title){
+ let s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('role','img');s.setAttribute('aria-label',title);
+ s.style.width='100%';s.style.height='100%';host.querySelector('svg')?.remove();host.append(s);
+ return (name,props,text,parent=s)=>{let o=document.createElementNS(s.namespaceURI,name);for(let k in props)o.setAttribute(k,props[k]);if(text!=null)o.textContent=text;parent.append(o);return o}
+}
+let idx=k=>(k+24)%96,phase=k=>(k+.5)/96-.25;
+function draw(){
+ if(!rows.length)return;
+ let r=rows[cur],host=$('plot'),W=host.clientWidth,H=host.clientHeight;if(!W)return;
+ let add=svg(host,W,H,$('charttitle').textContent),L=W<350?44:53,R=W-21,U=20,B=H-45,values=series.filter((s,i)=>seen[i]).flat().filter(Number.isFinite);
+ let lo=Math.min(0,...values),hi=Math.max(0,...values),span=hi-lo||1;
+ if(hi===lo)hi=lo+1;
+ let x=z=>L+(z+.25)*(R-L),y=v=>B-(B-U)*(.07+.86*(v-lo)/span);
+ let line=(x1,y1,x2,y2,stroke)=>add('line',{x1,y1,x2,y2,stroke,'stroke-dasharray':'3 4'});
+ let text=(x,y,v,a='middle')=>add('text',{x,y,fill:'#40515e','font-size':W<350?12:13,'text-anchor':a},v);
+ text(1,12,'ΔF (%)','start');
+ for(let i=0;i<5;i++){let v=lo+i*(hi-lo)/4;line(L,y(v),R,y(v),'#d7dde4');text(L-6,y(v)+4,n(v,span<.1?3:span<5?2:1),'end')}
+ if(hi>0&&lo<0)line(L,y(0),R,y(0),'#8493a0');
+ for(let f of [-.25,0,.25,.5,.75]){line(x(f),U,x(f),B,f?'#e4e9ef':'#8493a0');text(x(f),B+17,n(f,2))}
+ text((L+R)/2,H-5,t('Phase','Фаза'));
+ const marks=add('g',{});
+ series.forEach((v,i)=>{
+  let b=$('c'+i);b.setAttribute('aria-pressed',seen[i]);let name='S'+(i?r.sector2:r.sector),p=n(i?r.period2:r.period,6)+t(' d',' сут');
+  b.replaceChildren(mk('span',name),mk('span',p));
+  label(b,(i?t('Repeat','Повтор'):t('Scan','Поиск'))+' '+name+', '+p+'. '+t('Toggle sector','Показать или скрыть сектор'));
+  if(!seen[i])return;
+  let col=i?'#ba5000':'#0068a3',path='',newseg=true;
+  const trace=add('path',{stroke:col,'stroke-width':1.3,opacity:.76,fill:'none'});
+  marks.before(trace);
+  for(let k=0;k<96;k++){
+   let f=v[idx(k)];if(f===null){newseg=true;continue}
+   let a=x(phase(k)),b=y(f),u=i?(W<430?2.1:3.1):(W<430?1.25:1.9);
+   path+=(newseg?'M':'L')+a+','+b;newseg=false;
+   if(i)add('rect',{x:a-u,y:b-u,width:2*u,height:2*u,fill:'none',stroke:col,'stroke-width':W<430?1:1.35},null,marks);
+   else add('rect',{x:a-u,y:b-u,width:2*u,height:2*u,fill:col},null,marks)
+  }
+  trace.setAttribute('d',path)
+ });
+ let tip=$('tip');tip.hidden=true;
+
+ let index=24;
+ function show(k){
+   if(k<0||k>=96){tip.hidden=true;return}
+   index=k;tip.hidden=false;
+   tip.replaceChildren(mk('span','φ '+n(phase(k),3)));
+   series.forEach((v,i)=>{if(seen[i])tip.append(mk('span','S'+(i?r.sector2:r.sector)+' '+n(v[idx(k)],3)+'%'))});
+   let xx=x(phase(k));tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,xx>W/2?xx-tip.offsetWidth-7:xx+7))+'px'
+ }
+ host.onpointerdown=host.onpointermove=e=>show(Math.floor((e.clientX-host.getBoundingClientRect().left-L)/(R-L)*96));
+ host.onpointerleave=host.onblur=()=>tip.hidden=true;
+ host.onkeydown=e=>{
+  if(e.key==='Escape')tip.hidden=true;
+  if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+    e.stopPropagation();e.preventDefault();
+    show(e.key==='Home'?0:e.key==='End'?95:Math.min(95,Math.max(0,index+(e.key==='ArrowRight'?1:-1))))
+  }
+ }
+}
+function heat(r){
+ const h=$('heat'),m=r.map;h.replaceChildren();$('mkeys').hidden=!m;
+ put('sector',m?'S'+r.map_sector:'');
+ $('pixel').replaceChildren();$('offset').replaceChildren();
+ if(!m){put('offset',t('Source unresolved.','Источник не определён.'));return}
+ const unit=t(' px',' пикс.');
+ $('offset').append(status(r)==='offset'?'':t('Offset ','Смещение '),mk('b',n(r.box_offset_px,3)+unit));
+ label($('offset'),t('Distance from TIC','Расстояние от цели TIC')+' '+n(r.box_offset_px,3)+unit);
+ let add=svg(h,180,180,$('maptitle').textContent),a=m.a.flat(),l=Math.min(...a),u=Math.max(...a),pal=[[26,35,66],[101,86,173],[214,101,104],[255,230,148]];
+ for(let j=0;j<81;j++){
+  let x=j%9,y=Math.floor(j/9),z=3*(a[j]-l)/(u-l||1),p=Math.min(2,Math.floor(z)),rgb=pal[p].map((c,k)=>Math.round(c+(z-p)*(pal[p+1][k]-c)));
+  let q=add('rect',{x:x*20,y:160-y*20,width:19.5,height:19.5,fill:'rgb('+rgb.join(',')+')'});
+  add('title',{},'x '+x+'  y '+y+'  '+n(a[j],4),q)
+ }
+ const outside=[m.x,m.y].some(k=>k<-.5||k>8.5);
+ for(let w of [3.4,1.6]){
+  add('circle',{cx:10+m.tx*20,cy:170-m.ty*20,r:9,stroke:w>2?'#0c1826':'white','stroke-width':w,fill:'none'});
+  if(!outside)add('path',{d:'M'+(4+m.x*20)+' '+(170-m.y*20)+'h12m-6 -6v12',stroke:w>2?'white':'#151b22','stroke-width':w,fill:'none'})
+ }
+ $('limits').replaceChildren(mk('span',n(l,2)),mk('small','e⁻/s'),mk('span',n(u,2)));
+ $('scale').replaceChildren();
+ for(let i=0;i<64;i++){
+  const z=3*i/63,p=Math.min(2,Math.floor(z)),rgb=pal[p].map((c,k)=>Math.round(c+(z-p)*(pal[p+1][k]-c)));
+  let swatch=mk('i','');swatch.style.backgroundColor='rgb('+rgb.join(',')+')';$('scale').append(swatch)
+ }
+ function symbol(shape,s){let a=mk('span','');a.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true">'+shape+'</svg>';a.append(s);$('pixel').append(a)}
+ symbol('<circle cx="8" cy="8" r="6"/>',t('TIC position','Цель TIC'));
+ if(!outside)symbol('<path d="M8 1v14M1 8h14"/>',t('Signal centre','Центр сигнала'));
+ else $('pixel').append(mk('span',t('Centre off map','Центр за картой')))
+}
+function restore(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ g=Object.hasOwn(counts,p.get('group'))?p.get('group'):'all';
+ ru=p.get('lang')!=='en';sort=/^[1-4]$/.test(p.get('sort'))?Number(p.get('sort')):0;
+ $('query').value=p.get('q')||'';current=p.get('tic')||'311699919';
+ seen=[p.get('show')!=='repeat',p.get('show')!=='scan'];language()
+}
+function persist(){
+ let p=new URLSearchParams;
+ if(rows.length)p.set('tic',current);
+ if(!ru)p.set('lang','en');
+ if(g!=='all')p.set('group',g);
+ if(sort)p.set('sort',sort);
+ if($('query').value)p.set('q',$('query').value);
+ if(!seen[1])p.set('show','scan');if(!seen[0])p.set('show','repeat');
+ let h='#'+p.toString();if(h!==location.hash&&location.protocol!=='about:'&&(location.hash||h!=='#tic=311699919')){
+  try{history.replaceState(null,'',h)}catch{}
+ }
+}
+window.addEventListener('hashchange',restore);
+function refresh(){
+ let s=$('query').value.trim().toLowerCase().replace(/^tic\s*|^gaia\s*(dr4\s*)?/,'');
+ rows=data.rows.filter(r=>inGroup(r,g)&&(!s||r.tic.includes(s)||r.gaia_dr4.includes(s)||r.catalogs.toLowerCase().includes(s)));
+ if(sort)rows.sort([null,(a,b)=>+a.tic- +b.tic,(a,b)=>b.snr-a.snr,(a,b)=>a.period-b.period,(a,b)=>a.phase_h-b.phase_h][sort]);
+ choose(Math.max(0,rows.findIndex(r=>r.tic===current)))
+}
+function clear(){
+ g='all';$('query').value='';$('chooser').value=g;refresh()
+}
+function list(){
+ const host=$('list');host.replaceChildren();let entry=page*10;
+ rows.slice(entry,entry+10).forEach((r,j)=>{
+  let b=mk('button','','row');
+  b.append(mk('span','TIC '+r.tic),mk('span','S'+r.sector+', S'+r.sector2),mk('span',n(r.period,4)+t(' d',' сут')),mk('span',names()[status(r)]));
+  label(b,'TIC '+r.tic+', S'+r.sector+', S'+r.sector2+', '+n(r.period,4)+t(' d',' сут')+', '+names()[status(r)]);
+  b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6"/></svg>');
+  b.setAttribute('aria-current',cur===entry+j);b.onclick=()=>{$('side').close();choose(entry+j);$('tic').focus({preventScroll:true})};
+  host.append(b)
+ });
+ if(!rows.length){let b=mk('button',$('clear').textContent);b.id='reset';b.onclick=()=>{clear();$('query').focus()};host.append(b)}
+ put('page',rows.length?n(entry+1)+'–'+n(Math.min(entry+10,rows.length))+t(' of ',' из ')+n(rows.length):$('no').textContent);
+ $('back').disabled=page===0;$('more').disabled=entry+10>=rows.length;host.scrollTop=0;
+ $('csv').disabled=!rows.length
+}
+function choose(i){
+ if(i<0||i>=rows.length&&rows.length)return;
+ cur=i;page=Math.floor(i/10);list();
+ $('nothing').hidden=!!rows.length;$('detail').hidden=!rows.length;
+ if(!rows.length){document.title='TESS Explorer';persist();return}
+ let r=rows[cur];if(current!==r.tic)seen=[true,true];current=r.tic;
+ $('prev').disabled=cur===0;$('next').disabled=cur===rows.length-1;
+ put('tic','TIC '+r.tic);document.title='TIC '+r.tic+t(' in TESS Explorer',' в TESS Explorer');
+ put('status',names()[status(r)]);$('review').hidden=r.review!=='1';
+ $('coords').replaceChildren(...['RA '+n(r.ra,6)+'°','Dec '+n(r.dec,6)+'°','T '+n(r.tmag,2)+' mag'].map(v=>mk('span',v)));
+ const d=t(' d',' сут'),h=t(' h',' ч');
+ $('numbers').replaceChildren();
+ for(const [k,v] of [[t('Timing offset','Сдвиг времени'),n(r.phase_h,3)+h],['S/N (S'+r.sector+')',n(r.snr,1)]]){
+  let a=mk('span',k+' ');a.append(mk('b',v));$('numbers').append(a)
+ }
+ $('facts').replaceChildren();
+ for(const [k,v] of [['Gaia DR4',r.gaia_dr4],[t('NSS solution','Решение NSS'),r.dr4_nss_type],[t('NSS period','Период NSS'),r.dr4_nss_period?n(r.dr4_nss_period,4)+d:''],[t('Matches by TIC or within 21″','Совпадения по TIC или в радиусе 21″'),r.catalogs.replaceAll(' | ',', ')]]){
+  if(v){let el=mk('div','');if(k.includes('21″'))el.className='catalogs';el.append(mk('dt',k),mk('dd',v));$('facts').append(el)}
+ }
+ $('cross').hidden=!$('facts').childElementCount;
+ document.querySelector('.match').hidden=$('cross').hidden;
+ series=r.profiles.map(decode);draw();heat(r);persist()
+}
+$('clear').onclick=clear;
+$('query').oninput=refresh;
+$('sort').onchange=()=>{sort=+$('sort').value;refresh()};
+$('chooser').onchange=()=>{g=$('chooser').value;refresh()};
+$('csv').onclick=()=>csv('TESS-'+g,rows.map(({map,profiles,...rest})=>rest));
+$('drawer').onclick=()=>{
+ $('side').showModal();$('query').select();
+ let b=$('list').querySelector('[aria-current=true]');
+ if(b)$('list').scrollTop=b.offsetTop-$('list').offsetTop-$('list').clientHeight/2
+};
+$('close').onclick=()=>$('side').close();
+$('side').onclick=e=>{if(e.target===$('side'))$('side').close()};
+$('more').onclick=()=>{page++;list()};$('back').onclick=()=>{page--;list()};
+$('prev').onclick=()=>choose(cur-1);$('next').onclick=()=>choose(cur+1);
+for(let i of [0,1])$('c'+i).onclick=()=>{seen[i]=!seen[i];if(!seen.some(Boolean))seen[1-i]=true;draw();persist()};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,summary')||$('side').open)return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();choose(cur+(e.key==='ArrowRight'?1:-1))}
+ if(e.key==='/'){e.preventDefault();$('drawer').click()}
+});
+function language(){
+ document.documentElement.lang=ru?'ru':'en';put('lang',ru?'English':'Русский');label($('lang'),ru?'Switch to English':'Переключить на русский');
+ put('scope',t('Screened ','Проверено ')+n(data.survey.total)+t(' stars',' звёзд'));
+ $('query').placeholder=t('TIC, Gaia ID or catalogue','TIC, Gaia ID или каталог');label($('query'),$('query').placeholder);
+ put('drawer',t('Search','Поиск'));put('heading',t('Target selection','Выбор звезды'));label($('close'),t('Close search','Закрыть поиск'));
+ put('no',t('No matches','Нет совпадений'));put('clear',t('Reset filters','Сбросить фильтры'));
+ $('sort').replaceChildren(...[t('Survey order','По выборке'),'TIC ↑','S/N ↓',t('Period ↑','Период ↑'),'Δt ↑'].map((s,i)=>new Option(s,i)));
+ $('sort').value=sort;label($('sort'),t('Sort by','Сортировка'));
+ $('chooser').replaceChildren(...Object.keys(names()).map(k=>new Option(names()[k],k,false,g===k)));
+ for(const opt of $('chooser').options)opt.title=names()[opt.value]+' ('+n(counts[opt.value])+')';
+ label($('chooser'),t('Target group','Группа целей'));
+ put('csv',t('Export CSV','Скачать CSV'));label($('csv'),t('Download all filtered targets as CSV','Скачать выборку в формате CSV'));
+ for(let [k,s] of Object.entries({prev:t('Previous TIC','Предыдущая цель'),next:t('Next TIC','Следующая цель'),back:t('Previous page','Предыдущая страница'),more:t('Next page','Следующая страница')}))label($(k),s);
+ label($('drawer'),t('Search by TIC or Gaia ID, filter and download targets','Поиск по TIC или Gaia ID, фильтры и скачивание выборки'));
+ put('review',names().review);put('charttitle',t('Phase-folded light curves','Фазовые кривые блеска'));put('maptitle',t('Signal map','Карта сигнала'));
+ put('cross',t('Catalogue matches','Сверка с каталогами'));put('profile',t('Download CSV','Скачать CSV'));put('json',t('Download JSON','Скачать JSON'));
+ label($('profile'),t('Download both profiles as CSV','Скачать оба профиля в CSV'));label($('json'),t('Download target data as JSON','Скачать данные звезды в JSON'));
+ label($('plot'),t('Use left and right arrows to inspect each phase bin','Стрелки влево и вправо показывают значения по фазе'));
+ put('method',t('Methods and limitations','Методика и ограничения'));
+ put('info',t('A strict repeat required a matching period in a second sector and a timing offset under an hour. Each profile shows the median flux change in 96 phase bins. Periods were estimated independently. The 9 × 9 map shows the drop in flux per pixel, outside minus inside the event, on a separate linear scale for each map. Distance is measured from the TIC position to the signal centre. The long-orbit selection requires a Gaia DR4 NSS period longer than both 30 days and ten scan periods, excluding EclipsingBinary solutions. We selected 20 stars for review. These criteria cannot confirm multiplicity. Keep Gaia identifiers as text when importing CSV files.',
+ 'Для строгого повтора требуется совпадение периодов в двух секторах при сдвиге менее часа. На графике показаны медианные изменения потока в 96 интервалах фазы. Периоды оценены независимо. Карта 9 × 9 показывает убыль потока в каждом пикселе при затмении. Линейная шкала своя для каждой карты. Расстояние измерено от положения TIC до центра сигнала. В группу длинных орбит входят объекты с периодом Gaia DR4 NSS более 30 суток и более 10 периодов поиска. Решения EclipsingBinary исключены. Для проверки выбраны 20 звёзд. Эти критерии не подтверждают кратность. При импорте CSV сохраняйте номера Gaia как текст.'));
+ put('foot',t('TESS QLP and Gaia DR4. Light from nearby stars can affect the measurements.','По данным TESS QLP и Gaia DR4. Свет соседних звёзд может влиять на измерения.'));
+ refresh()
+}
+$('lang').onclick=()=>{ru=!ru;language()};restore();new ResizeObserver(draw).observe($('plot'));
+
+</script>
+</body></html>

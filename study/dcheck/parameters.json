@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "neighbor_rv": {
+      "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&ID=5776922950918241664&RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_STANDARD",
+      "sha256": "fa7ed996ff8970ac6f7cd8817263113843352729a6ee6e1d2684277d321c6527"
+    },
+    "neighbor_spec": {
+      "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&ID=5776922950918241664&RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&FORMAT=fits&DATA_STRUCTURE=DATAMODEL_STANDARD&USE_ZIP_ALWAYS=true",
+      "sha256": "b527e01305183974c11d6cb0be218a8a4fe42e40d26953aae8f6429a8ba17292"
+    },
+    "image5776922950918241664": {
+      "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&ID=5776922950918241664&RETRIEVAL_TYPE=EPOCH_IMAGE&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_STANDARD",
+      "sha256": "dc33ef19f600ad69cb567cdfe971d37a348c3a3574c7403a28cc3d3431e567ad"
+    },
+    "image5776922950917344640": {
+      "url": "https://gea.esac.esa.int/data-server/data?RELEASE=Gaia+DR4&ID=5776922950917344640&RETRIEVAL_TYPE=EPOCH_IMAGE&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_STANDARD",
+      "sha256": "3f14f1feac57ad754d1dff78c5f85b9b16ade83f655411c770c868ca4179b93e"
+    }
+  }
+}

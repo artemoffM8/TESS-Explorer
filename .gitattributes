@@ -1,0 +1,15 @@
+* text=auto
+*.py text eol=lf
+*.csv -text whitespace=cr-at-eol
+*.tsv -text whitespace=cr-at-eol
+*.fits binary
+*.npz binary
+*.json -text
+*.html text eol=lf
+docs/atlas.html linguist-generated=true
+analysis/**/results/*.csv linguist-generated=true
+*.gz binary
+*.pdf binary
+*.png binary
+# Preserve the byte-identical v0.5 sources and their checksums.
+historical/v0.5/** -text whitespace=-blank-at-eof,cr-at-eol
